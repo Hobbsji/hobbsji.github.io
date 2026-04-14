@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Jailen Hobbs — Hardware & Embedded Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --mono: 'DM Mono', monospace;
+    --sans: 'DM Sans', sans-serif;
+    --ink: #0f0f0e;
+    --ink-2: #5a5955;
+    --ink-3: #a09e99;
+    --paper: #f9f8f6;
+    --paper-2: #f1f0ec;
+    --rule: #e2e0da;
+    --accent: #1a3a6b;
+    --accent-bg: #e8edf5;
+    --tag-bg: #efefec;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--sans); background: var(--paper); color: var(--ink); font-size: 15px; line-height: 1.7; }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--paper); border-bottom: 1px solid var(--rule);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 40px; height: 56px;
+  }
+  .nav-logo { font-family: var(--mono); font-size: 13px; font-weight: 500; color: var(--ink); letter-spacing: 0.02em; }
+  .nav-logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 28px; }
+  .nav-links a { font-family: var(--mono); font-size: 12px; color: var(--ink-2); text-decoration: none; letter-spacing: 0.04em; transition: color 0.15s; }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* ── LAYOUT ── */
+  section { padding: 80px 40px; max-width: 860px; margin: 0 auto; }
+  section + section { border-top: 1px solid var(--rule); }
+  .label {
+    font-family: var(--mono); font-size: 11px; font-weight: 500;
+    letter-spacing: 0.1em; color: var(--ink-3); text-transform: uppercase;
+    margin-bottom: 40px; display: flex; align-items: center; gap: 12px;
+  }
+  .label::after { content: ''; flex: 1; height: 1px; background: var(--rule); }
+
+  /* ── HERO ── */
+  #hero { padding-top: 100px; padding-bottom: 100px; }
+  .eyebrow { font-family: var(--mono); font-size: 12px; color: var(--accent); letter-spacing: 0.06em; margin-bottom: 20px; }
+  .hero-name { font-family: var(--sans); font-size: clamp(40px, 6vw, 64px); font-weight: 300; line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 8px; }
+  .hero-name strong { font-weight: 500; }
+  .hero-sub { font-family: var(--mono); font-size: 13px; color: var(--ink-2); margin-bottom: 28px; }
+  .hero-bio { max-width: 520px; font-size: 16px; color: var(--ink-2); line-height: 1.75; margin-bottom: 36px; }
+  .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn { font-family: var(--mono); font-size: 12px; font-weight: 500; letter-spacing: 0.04em; padding: 10px 22px; border-radius: 3px; cursor: pointer; transition: all 0.15s; text-decoration: none; display: inline-block; }
+  .btn-primary { background: var(--accent); color: #fff; border: 1px solid var(--accent); }
+  .btn-primary:hover { background: #122d56; }
+  .btn-secondary { background: transparent; color: var(--ink-2); border: 1px solid var(--rule); }
+  .btn-secondary:hover { border-color: var(--ink-2); color: var(--ink); }
+
+  /* ── ABOUT ── */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+  .about-text p { color: var(--ink-2); font-size: 15px; margin-bottom: 16px; }
+  .about-text p:last-child { margin-bottom: 0; }
+  .stat-table { display: flex; flex-direction: column; gap: 1px; background: var(--rule); border: 1px solid var(--rule); border-radius: 4px; overflow: hidden; }
+  .stat-row { background: var(--paper); padding: 13px 20px; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .stat-k { font-family: var(--mono); font-size: 11px; color: var(--ink-3); letter-spacing: 0.06em; flex-shrink: 0; }
+  .stat-v { font-family: var(--mono); font-size: 12px; color: var(--ink); font-weight: 500; text-align: right; }
+
+  /* ── PERSONAL ── */
+  .personal-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--rule); border: 1px solid var(--rule); border-radius: 4px; overflow: hidden; }
+  .personal-card { background: var(--paper); padding: 24px; }
+  .personal-icon { font-family: var(--mono); font-size: 11px; color: var(--accent); letter-spacing: 0.06em; margin-bottom: 10px; }
+  .personal-title { font-size: 15px; font-weight: 500; color: var(--ink); margin-bottom: 8px; }
+  .personal-body { font-size: 14px; color: var(--ink-2); line-height: 1.65; }
+
+  /* ── PROJECTS ── */
+  .projects-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--rule); border: 1px solid var(--rule); border-radius: 4px; overflow: hidden; }
+  .project-card { background: var(--paper); padding: 28px; transition: background 0.15s; }
+  .project-card:hover { background: var(--paper-2); }
+  .project-card.featured { grid-column: 1 / -1; }
+  .proj-num { font-family: var(--mono); font-size: 11px; color: var(--accent); letter-spacing: 0.06em; margin-bottom: 12px; }
+  .proj-title-row { display: flex; align-items: baseline; gap: 10px; margin-bottom: 8px; flex-wrap: wrap; }
+  .proj-title { font-size: 16px; font-weight: 500; color: var(--ink); line-height: 1.3; }
+  .gh-link {
+    font-family: var(--mono); font-size: 11px; font-weight: 500; color: var(--accent);
+    text-decoration: none; letter-spacing: 0.03em;
+    border: 1px solid var(--accent-bg); background: var(--accent-bg);
+    padding: 2px 8px; border-radius: 2px; white-space: nowrap;
+    transition: all 0.15s; display: inline-flex; align-items: center; gap: 5px;
+  }
+  .gh-link:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .gh-icon { width: 12px; height: 12px; flex-shrink: 0; }
+  .proj-desc { font-size: 14px; color: var(--ink-2); line-height: 1.65; margin-bottom: 16px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag { font-family: var(--mono); font-size: 10px; font-weight: 500; letter-spacing: 0.04em; background: var(--tag-bg); color: var(--ink-2); padding: 4px 10px; border-radius: 2px; }
+
+  /* ── EXPERIENCE ── */
+  .exp-item { display: grid; grid-template-columns: 150px 1fr; gap: 0 32px; padding: 28px 0; border-bottom: 1px solid var(--rule); }
+  .exp-item:first-child { border-top: 1px solid var(--rule); }
+  .exp-date { font-family: var(--mono); font-size: 11px; color: var(--ink-3); letter-spacing: 0.04em; margin-bottom: 4px; }
+  .exp-co { font-family: var(--mono); font-size: 12px; font-weight: 500; color: var(--accent); }
+  .exp-role { font-size: 15px; font-weight: 500; color: var(--ink); margin-bottom: 6px; }
+  .exp-body { font-size: 14px; color: var(--ink-2); line-height: 1.7; margin-bottom: 12px; }
+
+  /* ── EDUCATION ── */
+  .edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--rule); border: 1px solid var(--rule); border-radius: 4px; overflow: hidden; }
+  .edu-card { background: var(--paper); padding: 28px; }
+  .edu-deg { font-family: var(--mono); font-size: 11px; color: var(--accent); letter-spacing: 0.06em; margin-bottom: 8px; }
+  .edu-school { font-size: 16px; font-weight: 500; color: var(--ink); margin-bottom: 4px; }
+  .edu-meta { font-family: var(--mono); font-size: 12px; color: var(--ink-3); margin-bottom: 12px; }
+
+  /* ── CONTACT ── */
+  .contact-text p { color: var(--ink-2); font-size: 15px; margin-bottom: 16px; }
+  .contact-links { display: flex; flex-direction: column; gap: 1px; background: var(--rule); border: 1px solid var(--rule); border-radius: 4px; overflow: hidden; }
+  .c-link { background: var(--paper); padding: 16px 20px; display: flex; align-items: center; justify-content: space-between; text-decoration: none; transition: background 0.15s; }
+  .c-link:hover { background: var(--paper-2); }
+  .c-link-k { font-family: var(--mono); font-size: 12px; font-weight: 500; color: var(--ink); letter-spacing: 0.04em; }
+  .c-link-v { font-family: var(--mono); font-size: 12px; color: var(--ink-3); }
+
+  /* ── FOOTER ── */
+  footer { border-top: 1px solid var(--rule); padding: 28px 40px; max-width: 860px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+  .foot-copy { font-family: var(--mono); font-size: 11px; color: var(--ink-3); letter-spacing: 0.04em; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 640px) {
+    nav { padding: 0 20px; } .nav-links { gap: 16px; }
+    section { padding: 60px 20px; }
+    .two-col, .projects-grid, .edu-grid, .personal-grid { grid-template-columns: 1fr; }
+    .personal-grid { grid-template-columns: 1fr 1fr; }
+    .exp-item { grid-template-columns: 1fr; gap: 6px; }
+    .project-card.featured { grid-column: unset; }
+    footer { padding: 24px 20px; flex-direction: column; gap: 8px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+  PORTFOLIO DATA — Edit everything in this section to update
+  your site. No need to touch anything below "END OF DATA".
+  ============================================================ -->
+<script>
+/* ── PERSONAL INFO ─────────────────────────────────────── */
+const INFO = {
+  name:       "Jailen Hobbs",
+  title:      "BS Computer Engineering, Rose-Hulman · MS Computer Engineering, NC State",
+  tagline:    "// hardware & embedded engineer",
+  bio:        "I design and verify hardware systems across the stack — from embedded firmware on ARM microcontrollers to RTL design and UVM verification of digital logic. I've shipped real work at Nvidia, AWS, and Frugal Computing, and I care about building things that are correct, efficient, and reliable.",
+  location:   "Jersey City, NJ",
+  email:      "jailenhobbs@gmail.com",
+  linkedin:   "https://www.linkedin.com/in/jailen-hobbs/",
+  github:     "https://github.com/hobbsji",
+  resume:     "", // paste your resume PDF link here when ready
+};
+
+/* ── ABOUT STATS ───────────────────────────────────────── */
+const STATS = [
+  { k: "DEGREE",    v: "BS + MS CompE" },
+  { k: "GPA",       v: "3.7 / 4.0 (MS)" },
+  { k: "LANGUAGES", v: "C/C++, SV, Verilog, Python" },
+  { k: "PROTOCOLS", v: "SPI, I2C, UART, Wishbone" },
+  { k: "TOOLS",     v: "Vivado, QuestaSim, Synopsys" },
+  { k: "LOCATION",  v: "Jersey City, NJ" },
+];
+
+/* ── ABOUT TEXT ────────────────────────────────────────── */
+const ABOUT = [
+  "I'm a computer engineer with experience spanning embedded systems, hardware design, and digital verification. My background lets me work across layers — writing bare-metal C firmware, designing RTL in SystemVerilog, and building UVM testbenches to verify it all holds up.",
+  "I completed my M.S. at NC State with a 3.7 GPA, and my undergraduate at Rose-Hulman — one of the top-ranked undergraduate engineering schools in the country. I've interned at Nvidia, Amazon Web Services, and Frugal Computing, working on everything from GPU DRAM optimization to ML hardware accelerators.",
+];
+
+/* ── PERSONAL / INTERESTS ──────────────────────────────── */
+// icon: short label shown above the card title (keep it brief)
+const PERSONAL = [
+  {
+    icon: "// competitive",
+    title: "Always Building",
+    body: "I approach engineering like a sport — I like pushing limits, iterating fast, and winning the hard problems. Whether it's a design challenge or a side project, I'm in it to get it right.",
+  },
+  {
+    icon: "// outside the lab",
+    title: "Hobbies & Interests",
+    body: "When I'm not at a keyboard I'm usually into [add your hobbies here — sports, music, gaming, travel, etc.]. These keep me sharp and give me perspective I bring back to my work.",
+  },
+  {
+    icon: "// open source",
+    title: "Community & Learning",
+    body: "I enjoy contributing to open hardware projects and staying sharp on emerging chip architectures. I believe good engineers never stop being students.",
+  },
+];
+
+/* ── PROJECTS ──────────────────────────────────────────────
+  featured: true  → spans full width (use for your best project)
+  github: ""      → leave blank to hide the GitHub badge
+  tags: []        → list of tech/tools used
+  ─────────────────────────────────────────────────────────── */
+const PROJECTS = [
+  {
+    featured: true,
+    title: "Neuron Processor Accelerator",
+    desc:  "Designed a dual-FPGA hardware accelerator for Hodgkin-Huxley neural simulations. Integrated a Wishbone DMA controller for high-throughput off-chip data transfers and improved computational performance by offloading CPU tasks to parallel FPGA logic, then verified end-to-end system data integrity.",
+    tags:  ["Verilog", "FPGA", "DMA", "Wishbone", "Parallel Logic"],
+    github: "", // e.g. "https://github.com/hobbsji/neuron-accel"
+  },
+  {
+    featured: false,
+    title: "RISC-V Five-Stage Pipeline CPU",
+    desc:  "Implemented a full RV32I five-stage pipeline in SystemVerilog with value forwarding, stall control, RAW/WAR hazard detection, branch flush logic, and exception handling to ensure deterministic execution.",
+    tags:  ["SystemVerilog", "RTL Design", "RISC-V", "Pipelines"],
+    github: "",
+  },
+  {
+    featured: false,
+    title: "Scaled Dot-Product Attention Hardware",
+    desc:  "Designed RTL for a Transformer attention module with parallelized MAC units and SRAM buffering to reduce data movement. Achieved timing closure with positive slack using Synopsys synthesis tools.",
+    tags:  ["Verilog", "SystemVerilog", "Synopsys", "Timing Analysis", "ML Hardware"],
+    github: "",
+  },
+  {
+    featured: false,
+    title: "LC-3 Decode Block Verification",
+    desc:  "Architected a full UVM testbench with active/passive agents, drivers, monitors, and constrained-random sequences to verify LC-3 decode logic. Achieved 100% functional coverage across 50+ randomized simulations in QuestaSim.",
+    tags:  ["UVM", "SystemVerilog", "QuestaSim", "Functional Coverage"],
+    github: "",
+  },
+  {
+    featured: false,
+    title: "Sensory Turret",
+    desc:  "Built an ESP32-based real-time motion detection system using priority interrupts to minimize joystick-to-turret control latency. Programmed sensor handling in Arduino IDE with focus on responsiveness and reliability.",
+    tags:  ["C++", "ESP32", "Interrupt Handling", "Real-Time"],
+    github: "",
+  },
+  {
+    featured: false,
+    title: "Shields Up! Embedded RTOS",
+    desc:  "Designed a real-time LED strobe system with buck converter, touchscreen, and LCD interface. Implemented synchronization using mutexes and RTXv5 RTOS, with watchdog timers and fault detection for system reliability.",
+    tags:  ["C", "RTXv5 RTOS", "ARM", "Watchdog", "Buck Converter"],
+    github: "",
+  },
+];
+
+/* ── WORK EXPERIENCE ───────────────────────────────────── */
+const EXPERIENCE = [
+  {
+    date:    "May – Aug 2024",
+    company: "Frugal Computing",
+    role:    "Hardware Engineering Intern",
+    body:    "Designed a specialized SystemVerilog datapath for machine learning algorithms including ResNet-18, optimizing control flow to ensure deterministic results during concurrent runs. Built an automated verification framework using C++ and Verilator to perform randomized testing and surface corner cases.",
+    tags:    ["SystemVerilog", "C++", "Verilator", "ML Hardware"],
+  },
+  {
+    date:    "May – Aug 2023",
+    company: "Amazon Web Services",
+    role:    "Systems Engineer Intern",
+    body:    "Architected the migration of a production microservice to a scalable Docker and AWS ECS framework within a custom VPC. Mitigated network bottlenecks and implemented real-time CloudWatch monitoring to optimize CPU and RAM allocation for consistent service performance.",
+    tags:    ["Docker", "AWS ECS", "VPC", "CloudWatch"],
+  },
+  {
+    date:    "May – Aug 2022",
+    company: "Nvidia",
+    role:    "Hardware Engineer Intern",
+    body:    "Optimized DRAM write efficiency by 5% by identifying and removing redundant write-enable logic, reducing control overhead and minimizing bus turnaround latency. Modernized legacy verification infrastructure by porting Perl-based test sequences into a C-driven UVM/SystemVerilog environment for RTL regression testing.",
+    tags:    ["UVM", "SystemVerilog", "C", "DRAM", "RTL Verification"],
+  },
+];
+
+/* ── EDUCATION ─────────────────────────────────────────── */
+const EDUCATION = [
+  {
+    degree:  "M.S. — Computer Engineering",
+    school:  "NC State University",
+    meta:    "Raleigh, NC · Dec 2025",
+    detail:  "GPA: 3.7 / 4.0",
+    tags:    ["Advanced UVM", "ASIC Verification", "ASIC Design", "Parallel Computing"],
+  },
+  {
+    degree:  "B.S. — Computer Engineering",
+    school:  "Rose-Hulman Institute of Technology",
+    meta:    "Terre Haute, IN · May 2024",
+    detail:  "Top-ranked undergraduate engineering program",
+    tags:    ["Embedded Systems", "Microprocessor Arch.", "Neural Networks"],
+  },
+];
+</script>
+<!-- ============================================================
+  END OF DATA — HTML & rendering below. Only edit if you want
+  to change layout or styling.
+  ============================================================ -->
+
+<nav>
+  <div class="nav-logo" id="nav-logo"></div>
+  <div class="nav-links">
+    <a href="#about">about</a>
+    <a href="#personal">personal</a>
+    <a href="#projects">projects</a>
+    <a href="#experience">experience</a>
+    <a href="#education">education</a>
+    <a href="#contact">contact</a>
+  </div>
+</nav>
+
+<section id="hero">
+  <div class="eyebrow" id="hero-tagline"></div>
+  <div class="hero-name" id="hero-name"></div>
+  <div class="hero-sub" id="hero-title"></div>
+  <p class="hero-bio" id="hero-bio"></p>
+  <div class="hero-actions">
+    <a class="btn btn-primary" href="#contact">get in touch</a>
+    <a class="btn btn-secondary" href="#projects">view projects</a>
+  </div>
+</section>
+
+<section id="about">
+  <div class="label">about</div>
+  <div class="two-col">
+    <div class="about-text" id="about-text"></div>
+    <div class="stat-table" id="stat-table"></div>
+  </div>
+</section>
+
+<section id="personal">
+  <div class="label">personal</div>
+  <div class="personal-grid" id="personal-grid"></div>
+</section>
+
+<section id="projects">
+  <div class="label">projects</div>
+  <div class="projects-grid" id="projects-grid"></div>
+</section>
+
+<section id="experience">
+  <div class="label">experience</div>
+  <div id="experience-list"></div>
+</section>
+
+<section id="education">
+  <div class="label">education</div>
+  <div class="edu-grid" id="edu-grid"></div>
+</section>
+
+<section id="contact">
+  <div class="label">contact</div>
+  <div class="two-col">
+    <div class="contact-text">
+      <p>I'm actively looking for full-time roles in embedded systems, hardware design, RTL/ASIC design, or digital verification. Feel free to reach out — I'm happy to chat about opportunities or just connect.</p>
+      <p>I'll typically reply within a day or two.</p>
+    </div>
+    <div class="contact-links" id="contact-links"></div>
+  </div>
+</section>
+
+<footer>
+  <span class="foot-copy" id="footer-name"></span>
+  <span class="foot-copy">hardware &amp; embedded engineer</span>
+</footer>
+
+<script>
+/* ── helpers ── */
+const $ = id => document.getElementById(id);
+const el = (tag, attrs={}, ...children) => {
+  const e = document.createElement(tag);
+  Object.entries(attrs).forEach(([k,v]) => {
+    if (k === 'className') e.className = v;
+    else if (k === 'html') e.innerHTML = v;
+    else e.setAttribute(k, v);
+  });
+  children.forEach(c => c && e.appendChild(typeof c === 'string' ? document.createTextNode(c) : c));
+  return e;
+};
+const ghSVG = () => {
+  const s = document.createElementNS('http://www.w3.org/2000/svg','svg');
+  s.setAttribute('viewBox','0 0 16 16'); s.setAttribute('fill','currentColor');
+  s.setAttribute('class','gh-icon');
+  const p = document.createElementNS('http://www.w3.org/2000/svg','path');
+  p.setAttribute('d','M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z');
+  s.appendChild(p); return s;
+};
+const makeTags = tags => {
+  const d = el('div',{className:'tags'});
+  tags.forEach(t => d.appendChild(el('span',{className:'tag'},t)));
+  return d;
+};
+
+/* ── HERO ── */
+const [first, ...rest] = INFO.name.split(' ');
+$('hero-name').innerHTML = `${first}<br><strong>${rest.join(' ')}</strong>`;
+$('hero-tagline').textContent = INFO.tagline;
+$('hero-title').textContent = INFO.title;
+$('hero-bio').textContent = INFO.bio;
+const nameParts = INFO.name.toLowerCase().split(' ');
+$('nav-logo').innerHTML = `${nameParts[0]}<span>.</span>${nameParts.slice(1).join('')}`;
+$('footer-name').textContent = `© ${new Date().getFullYear()} ${INFO.name}`;
+
+/* ── ABOUT ── */
+ABOUT.forEach(p => $('about-text').appendChild(el('p',{},p)));
+STATS.forEach(s => {
+  const row = el('div',{className:'stat-row'});
+  row.appendChild(el('span',{className:'stat-k'},s.k));
+  row.appendChild(el('span',{className:'stat-v'},s.v));
+  $('stat-table').appendChild(row);
+});
+
+/* ── PERSONAL ── */
+PERSONAL.forEach(p => {
+  const card = el('div',{className:'personal-card'});
+  card.appendChild(el('div',{className:'personal-icon'},p.icon));
+  card.appendChild(el('div',{className:'personal-title'},p.title));
+  card.appendChild(el('p',{className:'personal-body'},p.body));
+  $('personal-grid').appendChild(card);
+});
+
+/* ── PROJECTS ── */
+PROJECTS.forEach((p, i) => {
+  const card = el('div',{className: p.featured ? 'project-card featured' : 'project-card'});
+  card.appendChild(el('div',{className:'proj-num'}, p.featured ? `0${i+1} — featured` : `0${i+1}`));
+  const titleRow = el('div',{className:'proj-title-row'});
+  titleRow.appendChild(el('span',{className:'proj-title'},p.title));
+  if (p.github) {
+    const a = el('a',{className:'gh-link', href: p.github, target:'_blank'});
+    a.appendChild(ghSVG());
+    a.appendChild(document.createTextNode('github'));
+    titleRow.appendChild(a);
+  }
+  card.appendChild(titleRow);
+  card.appendChild(el('p',{className:'proj-desc'},p.desc));
+  card.appendChild(makeTags(p.tags));
+  $('projects-grid').appendChild(card);
+});
+
+/* ── EXPERIENCE ── */
+EXPERIENCE.forEach(e => {
+  const item = el('div',{className:'exp-item'});
+  const meta = el('div',{className:'exp-meta'});
+  meta.appendChild(el('div',{className:'exp-date'},e.date));
+  meta.appendChild(el('div',{className:'exp-co'},e.company));
+  const body = el('div',{});
+  body.appendChild(el('div',{className:'exp-role'},e.role));
+  body.appendChild(el('p',{className:'exp-body'},e.body));
+  body.appendChild(makeTags(e.tags));
+  item.appendChild(meta);
+  item.appendChild(body);
+  $('experience-list').appendChild(item);
+});
+
+/* ── EDUCATION ── */
+EDUCATION.forEach(e => {
+  const card = el('div',{className:'edu-card'});
+  card.appendChild(el('div',{className:'edu-deg'},e.degree));
+  card.appendChild(el('div',{className:'edu-school'},e.school));
+  card.appendChild(el('div',{className:'edu-meta'},e.meta));
+  card.appendChild(el('p',{className:'edu-detail', style:'font-size:14px;color:var(--ink-2);margin-bottom:12px;'},e.detail));
+  card.appendChild(makeTags(e.tags));
+  $('edu-grid').appendChild(card);
+});
+
+/* ── CONTACT ── */
+const links = [
+  { k:'EMAIL',    v: INFO.email,    href: `mailto:${INFO.email}` },
+  { k:'LINKEDIN', v: 'jailen-hobbs', href: INFO.linkedin },
+  { k:'GITHUB',   v: 'github.com/hobbsji', href: INFO.github },
+];
+if (INFO.resume) links.push({ k:'RESUME', v:'download PDF', href: INFO.resume });
+links.forEach(l => {
+  const a = el('a',{className:'c-link', href:l.href, target:'_blank'});
+  a.appendChild(el('span',{className:'c-link-k'},l.k));
+  a.appendChild(el('span',{className:'c-link-v'},`${l.v} →`));
+  $('contact-links').appendChild(a);
+});
+</script>
+</body>
+</html>
