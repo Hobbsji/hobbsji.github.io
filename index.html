@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Jailen Hobbs | AI Engineering</title>
-<meta name="description" content="Jailen Hobbs, AI engineering co-op at Crestron with a background in embedded systems, FPGA, and hardware verification." />
-<meta property="og:title" content="Jailen Hobbs | AI Engineering" />
-<meta property="og:description" content="Computer engineer building AI agent experiences on real systems. Embedded Linux, FPGA, and verification background." />
+<title>Jailen Hobbs | Digital Systems Engineer</title>
+<meta name="description" content="Jailen Hobbs, computer engineer working across RTL design, hardware verification, FPGA, and embedded Linux, now also building AI systems." />
+<meta property="og:title" content="Jailen Hobbs | Digital Systems Engineer" />
+<meta property="og:description" content="Computer engineer working across RTL, UVM verification, FPGA, and embedded Linux firmware." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet" />
 <style>
@@ -312,10 +312,12 @@ const EDUCATION = [
   },
 ];
 /* ── VIEWS ─────────────────────────────────────────────────
-  The AI / Hardware switch at the top of the page picks one of
-  these. Link straight to a view with #ai or #hardware.
+  The Hardware / AI switch at the top of the page picks one of
+  these. DEFAULT_VIEW opens when the link has no #. Link straight
+  to the other view with #ai or #hardware.
   order: project titles, top to bottom. The first is featured.
   ─────────────────────────────────────────────────────────── */
+const DEFAULT_VIEW = "hardware";
 const VIEWS = {
   ai: {
     label:   "AI",
@@ -509,10 +511,10 @@ const renderProjects = order => {
   });
 };
 
-let current = 'ai';
+let current = DEFAULT_VIEW;
 const applyView = key => {
-  const v = VIEWS[key] || VIEWS.ai;
-  current = VIEWS[key] ? key : 'ai';
+  current = VIEWS[key] ? key : DEFAULT_VIEW;
+  const v = VIEWS[current];
   document.title = v.title;
   $('hero-tagline').textContent = v.tagline;
   $('hero-bio').textContent = v.bio;
@@ -528,16 +530,17 @@ const applyView = key => {
   renderProjects(v.order);
   document.querySelectorAll('#view-switch button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === current)));
 };
-Object.entries(VIEWS).forEach(([key, v]) => {
+[DEFAULT_VIEW, ...Object.keys(VIEWS).filter(k => k !== DEFAULT_VIEW)].forEach(key => {
+  const v = VIEWS[key];
   const b = el('button',{type:'button', 'data-view': key, 'aria-pressed':'false'}, v.label);
   b.addEventListener('click', () => {
     applyView(key);
-    history.replaceState(null, '', key === 'ai' ? location.pathname : '#' + key);
+    history.replaceState(null, '', key === DEFAULT_VIEW ? location.pathname : '#' + key);
   });
   $('view-switch').appendChild(b);
 });
 const fromHash = () => location.hash.slice(1);
-applyView(VIEWS[fromHash()] ? fromHash() : 'ai');
+applyView(VIEWS[fromHash()] ? fromHash() : DEFAULT_VIEW);
 addEventListener('hashchange', () => { if (VIEWS[fromHash()]) applyView(fromHash()); });
 
 /* ── EXPERIENCE ── */
