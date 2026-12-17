@@ -58,6 +58,11 @@
   .hero-sub { font-family: var(--mono); font-size: 13px; color: var(--ink-2); margin-bottom: 28px; }
   .hero-bio { max-width: 520px; font-size: 16px; color: var(--ink-2); line-height: 1.75; margin-bottom: 36px; }
   .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  .view-switch { display: inline-flex; border: 1px solid var(--rule); border-radius: 4px; overflow: hidden; margin-bottom: 28px; }
+  .view-switch button { font-family: var(--mono); font-size: 12px; font-weight: 500; letter-spacing: 0.04em; padding: 10px 20px; min-height: 40px; border: 0; background: var(--paper); color: var(--ink-2); cursor: pointer; transition: all 0.15s; }
+  .view-switch button + button { border-left: 1px solid var(--rule); }
+  .view-switch button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+  .view-switch button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
   .btn { font-family: var(--mono); font-size: 12px; font-weight: 500; letter-spacing: 0.04em; padding: 10px 22px; border-radius: 3px; cursor: pointer; transition: all 0.15s; text-decoration: none; display: inline-block; }
   .btn-primary { background: var(--accent); color: #fff; border: 1px solid var(--accent); }
   .btn-primary:hover { background: #122d56; }
@@ -201,55 +206,48 @@ const PERSONAL = [
 ];
 
 /* ── PROJECTS ──────────────────────────────────────────────
-  featured: true  → spans full width (use for your best project)
+  featured        → set per view: the first title in a VIEWS order
   github: ""      → leave blank to hide the GitHub badge
   tags: []        → list of tech/tools used
   ─────────────────────────────────────────────────────────── */
 const PROJECTS = [
   {
-    featured: true,
     title: "Streaming Responses for an AI Agent",
     desc:  "Built the streaming experience for an AI assistant: live activity labels that show users what the agent is doing while it works, and formatted answers that stay readable as they stream in, including long responses with tables.",
     tags:  ["AI Agents", "Streaming", "UX"],
     github: "",
   },
   {
-    featured: false,
     title: "Scaled Dot-Product Attention Hardware",
     desc:  "Designed RTL for a Transformer attention module with parallelized MAC units and SRAM buffering to reduce data movement. Achieved timing closure with positive slack using Synopsys synthesis tools.",
     tags:  ["Verilog", "SystemVerilog", "Synopsys", "Timing Analysis", "ML Hardware"],
     github: "",
   },
   {
-    featured: false,
     title: "Neuron Processor Accelerator",
     desc:  "Designed a dual-FPGA hardware accelerator for Hodgkin-Huxley neural simulations. Integrated a Wishbone DMA controller for high-throughput off-chip data transfers, offloaded CPU work to parallel FPGA logic, and verified end-to-end data integrity.",
     tags:  ["Verilog", "FPGA", "DMA", "Wishbone", "Parallel Logic"],
     github: "",
   },
   {
-    featured: false,
     title: "GPIO Coordination Library",
     desc:  "Wrote a C library for embedded Linux that coordinates access to GPIO lines across processes, so separate services can share hardware pins safely.",
     tags:  ["C", "Embedded Linux", "GPIO"],
     github: "",
   },
   {
-    featured: false,
     title: "Zybo Z7 Space Shooter",
     desc:  "Built a space shooter on a Zybo Z7 with collision detection offloaded to an FPGA accelerator in programmable logic and an ESP32 acting as a wireless controller bridge. Wrote a benchmarking framework to compare several accelerator designs head to head.",
     tags:  ["Zynq", "Vivado", "FPGA", "ESP32", "Benchmarking"],
     github: "",
   },
   {
-    featured: false,
     title: "RISC-V Five-Stage Pipeline CPU",
     desc:  "Implemented a full RV32I five-stage pipeline in SystemVerilog with value forwarding, stall control, RAW/WAR hazard detection, branch flush logic, and exception handling to ensure deterministic execution.",
     tags:  ["SystemVerilog", "RTL Design", "RISC-V", "Pipelines"],
     github: "",
   },
   {
-    featured: false,
     title: "LC-3 Decode Block Verification",
     desc:  "Architected a full UVM testbench with active and passive agents, drivers, monitors, and constrained-random sequences to verify LC-3 decode logic. Achieved 100% functional coverage across 50+ randomized simulations in QuestaSim.",
     tags:  ["UVM", "SystemVerilog", "QuestaSim", "Functional Coverage"],
@@ -313,6 +311,61 @@ const EDUCATION = [
     tags:    ["Embedded Systems", "Microprocessor Arch.", "Neural Networks"],
   },
 ];
+/* ── VIEWS ─────────────────────────────────────────────────
+  The AI / Hardware switch at the top of the page picks one of
+  these. Link straight to a view with #ai or #hardware.
+  order: project titles, top to bottom. The first is featured.
+  ─────────────────────────────────────────────────────────── */
+const VIEWS = {
+  ai: {
+    label:   "AI",
+    title:   "Jailen Hobbs | AI Engineering",
+    tagline: INFO.tagline,
+    bio:     INFO.bio,
+    about:   ABOUT,
+    stats:   STATS,
+    contact: "I'm looking for AI engineering and forward deployed engineering roles in the New York City area, where the work is getting AI to hold up against real systems and real customers. Reach out if that sounds like your team, or just to connect.",
+    footer:  "AI Engineering · Computer Engineer",
+    order: [
+      "Streaming Responses for an AI Agent",
+      "Scaled Dot-Product Attention Hardware",
+      "Neuron Processor Accelerator",
+      "GPIO Coordination Library",
+      "Zybo Z7 Space Shooter",
+      "RISC-V Five-Stage Pipeline CPU",
+      "LC-3 Decode Block Verification",
+    ],
+  },
+  hardware: {
+    label:   "Hardware",
+    title:   "Jailen Hobbs | Digital Systems Engineer",
+    tagline: "Digital Systems Engineer · RTL, Verification, Embedded",
+    bio:     "I design and verify hardware across the stack, from RTL and UVM testbenches to embedded Linux firmware. I've done hardware and verification work at Nvidia and Frugal Computing, systems work at AWS, and firmware at Crestron, where I now work on AI.",
+    about: [
+      "I'm a computer engineer with experience across embedded systems, hardware design, and digital verification. I work across layers: firmware in C, RTL in SystemVerilog, and UVM testbenches to prove the design holds up.",
+      "I hold an M.S. from NC State and a B.S. from Rose-Hulman, and I've interned at Nvidia, Amazon Web Services, and Frugal Computing, working on everything from GPU DRAM optimization to ML hardware accelerators. I also wrote embedded Linux firmware at Crestron before moving into AI engineering there.",
+    ],
+    stats: [
+      { k: "Degree",    v: "BS + MS CompE" },
+      { k: "Languages", v: "SystemVerilog, Verilog, C/C++" },
+      { k: "Tools",     v: "Vivado, QuestaSim, Synopsys" },
+      { k: "Protocols", v: "SPI, I2C, UART, Wishbone" },
+      { k: "Firmware",  v: "Embedded Linux, ARM, RTOS" },
+      { k: "Location",  v: "Jersey City, NJ" },
+    ],
+    contact: "I'm looking for roles in RTL and ASIC design, hardware verification, FPGA, and embedded systems in the New York City area. Reach out if that sounds like your team, or just to connect.",
+    footer:  "Digital Systems · Computer Engineer",
+    order: [
+      "Neuron Processor Accelerator",
+      "RISC-V Five-Stage Pipeline CPU",
+      "Scaled Dot-Product Attention Hardware",
+      "LC-3 Decode Block Verification",
+      "Zybo Z7 Space Shooter",
+      "GPIO Coordination Library",
+      "Streaming Responses for an AI Agent",
+    ],
+  },
+};
 </script>
 <!-- ============================================================
   END OF DATA: HTML & rendering below. Only edit if you want
@@ -332,6 +385,7 @@ const EDUCATION = [
 </nav>
 
 <section id="hero">
+  <div class="view-switch" role="group" aria-label="Show my work as" id="view-switch"></div>
   <div class="eyebrow" id="hero-tagline"></div>
   <div class="hero-name" id="hero-name"></div>
   <div class="hero-sub" id="hero-title"></div>
@@ -374,7 +428,7 @@ const EDUCATION = [
   <div class="label">Contact</div>
   <div class="two-col">
     <div class="contact-text">
-      <p>I'm looking for AI engineering and forward deployed engineering roles in the New York City area, where the work is getting AI to hold up against real systems and real customers. Reach out if that sounds like your team, or just to connect.</p>
+      <p id="contact-pitch"></p>
       <p>I'll typically reply within a day or two.</p>
     </div>
     <div class="contact-links" id="contact-links"></div>
@@ -383,7 +437,7 @@ const EDUCATION = [
 
 <footer>
   <span class="foot-copy" id="footer-name"></span>
-  <span class="foot-copy">AI Engineering · Computer Engineer</span>
+  <span class="foot-copy" id="footer-role"></span>
 </footer>
 
 <script>
@@ -416,20 +470,10 @@ const makeTags = tags => {
 /* ── HERO ── */
 const [first, ...rest] = INFO.name.split(' ');
 $('hero-name').innerHTML = `${first}<br><strong>${rest.join(' ')}</strong>`;
-$('hero-tagline').textContent = INFO.tagline;
 $('hero-title').textContent = INFO.title;
-$('hero-bio').textContent = INFO.bio;
 $('nav-logo').textContent = INFO.name;
 $('footer-name').textContent = `© ${new Date().getFullYear()} ${INFO.name}`;
 
-/* ── ABOUT ── */
-ABOUT.forEach(p => $('about-text').appendChild(el('p',{},p)));
-STATS.forEach(s => {
-  const row = el('div',{className:'stat-row'});
-  row.appendChild(el('span',{className:'stat-k'},s.k));
-  row.appendChild(el('span',{className:'stat-v'},s.v));
-  $('stat-table').appendChild(row);
-});
 
 /* ── PERSONAL ── */
 PERSONAL.forEach(p => {
@@ -440,10 +484,16 @@ PERSONAL.forEach(p => {
   $('personal-grid').appendChild(card);
 });
 
-/* ── PROJECTS ── */
-PROJECTS.forEach((p, i) => {
-  const card = el('div',{className: p.featured ? 'project-card featured' : 'project-card'});
-  card.appendChild(el('div',{className:'proj-num'}, p.featured ? `0${i+1} · Featured` : `0${i+1}`));
+/* ── VIEW (AI / Hardware) ── */
+const renderProjects = order => {
+  $('projects-grid').replaceChildren();
+  const byTitle = Object.fromEntries(PROJECTS.map(p => [p.title, p]));
+  const list = order.map(t => byTitle[t]).filter(Boolean);
+  PROJECTS.forEach(p => { if (!list.includes(p)) list.push(p); });
+  list.forEach((p, i) => {
+  const featured = i === 0;
+  const card = el('div',{className: featured ? 'project-card featured' : 'project-card'});
+  card.appendChild(el('div',{className:'proj-num'}, featured ? `0${i+1} · Featured` : `0${i+1}`));
   const titleRow = el('div',{className:'proj-title-row'});
   titleRow.appendChild(el('span',{className:'proj-title'},p.title));
   if (p.github) {
@@ -456,7 +506,39 @@ PROJECTS.forEach((p, i) => {
   card.appendChild(el('p',{className:'proj-desc'},p.desc));
   card.appendChild(makeTags(p.tags));
   $('projects-grid').appendChild(card);
+  });
+};
+
+let current = 'ai';
+const applyView = key => {
+  const v = VIEWS[key] || VIEWS.ai;
+  current = VIEWS[key] ? key : 'ai';
+  document.title = v.title;
+  $('hero-tagline').textContent = v.tagline;
+  $('hero-bio').textContent = v.bio;
+  $('about-text').replaceChildren(...v.about.map(p => el('p',{},p)));
+  $('stat-table').replaceChildren(...v.stats.map(s => {
+    const row = el('div',{className:'stat-row'});
+    row.appendChild(el('span',{className:'stat-k'},s.k));
+    row.appendChild(el('span',{className:'stat-v'},s.v));
+    return row;
+  }));
+  $('contact-pitch').textContent = v.contact;
+  $('footer-role').textContent = v.footer;
+  renderProjects(v.order);
+  document.querySelectorAll('#view-switch button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === current)));
+};
+Object.entries(VIEWS).forEach(([key, v]) => {
+  const b = el('button',{type:'button', 'data-view': key, 'aria-pressed':'false'}, v.label);
+  b.addEventListener('click', () => {
+    applyView(key);
+    history.replaceState(null, '', key === 'ai' ? location.pathname : '#' + key);
+  });
+  $('view-switch').appendChild(b);
 });
+const fromHash = () => location.hash.slice(1);
+applyView(VIEWS[fromHash()] ? fromHash() : 'ai');
+addEventListener('hashchange', () => { if (VIEWS[fromHash()]) applyView(fromHash()); });
 
 /* ── EXPERIENCE ── */
 EXPERIENCE.forEach(e => {
