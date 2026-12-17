@@ -45,7 +45,7 @@
   section + section { border-top: 1px solid var(--rule); }
   .label {
     font-family: var(--mono); font-size: 11px; font-weight: 500;
-    letter-spacing: 0.1em; color: var(--ink-3); text-transform: uppercase;
+    letter-spacing: 0.04em; color: var(--ink-3);
     margin-bottom: 40px; display: flex; align-items: center; gap: 12px;
   }
   .label::after { content: ''; flex: 1; height: 1px; background: var(--rule); }
@@ -166,12 +166,12 @@ const INFO = {
 
 /* ── ABOUT STATS ───────────────────────────────────────── */
 const STATS = [
-  { k: "ROLE",      v: "AI Eng. Co-op, Crestron" },
-  { k: "DEGREE",    v: "BS + MS CompE" },
-  { k: "LANGUAGES", v: "Python, C/C++, SystemVerilog" },
-  { k: "CLOUD",     v: "AWS ECS, Docker, CloudWatch" },
-  { k: "SYSTEMS",   v: "Embedded Linux, FPGA, UVM" },
-  { k: "LOCATION",  v: "Jersey City, NJ" },
+  { k: "Role",      v: "AI Eng. Co-op, Crestron" },
+  { k: "Degree",    v: "BS + MS CompE" },
+  { k: "Languages", v: "Python, C/C++, SystemVerilog" },
+  { k: "Cloud",     v: "AWS ECS, Docker, CloudWatch" },
+  { k: "Systems",   v: "Embedded Linux, FPGA, UVM" },
+  { k: "Location",  v: "Jersey City, NJ" },
 ];
 
 /* ── ABOUT TEXT ────────────────────────────────────────── */
@@ -184,17 +184,17 @@ const ABOUT = [
 // icon: short label shown above the card title (keep it brief)
 const PERSONAL = [
   {
-    icon: "// athlete",
+    icon: "// Athlete",
     title: "Two-Time Team Captain",
     body: "I competed in track and football at Rose-Hulman, where I was a team captain, and captained the D1 track team at NC State. Leading a team while carrying an engineering course load taught me how to plan and how to keep a group moving.",
   },
   {
-    icon: "// outside work",
+    icon: "// Outside Work",
     title: "Gaming & Tinkering",
     body: "Off the clock I'm usually gaming or working on an electronics build. Most of my side projects start as a question about a game or a gadget.",
   },
   {
-    icon: "// how I work",
+    icon: "// How I Work",
     title: "Design Before Code",
     body: "I sketch the design before I write the code, and I'd rather ship something small that I can defend than something big I can't. Hands-on and iterative is how I learn fastest.",
   },
@@ -322,12 +322,12 @@ const EDUCATION = [
 <nav>
   <div class="nav-logo" id="nav-logo"></div>
   <div class="nav-links">
-    <a href="#about">about</a>
-    <a href="#personal">personal</a>
-    <a href="#projects">projects</a>
-    <a href="#experience">experience</a>
-    <a href="#education">education</a>
-    <a href="#contact">contact</a>
+    <a href="#about">About</a>
+    <a href="#personal">Personal</a>
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#education">Education</a>
+    <a href="#contact">Contact</a>
   </div>
 </nav>
 
@@ -337,13 +337,13 @@ const EDUCATION = [
   <div class="hero-sub" id="hero-title"></div>
   <p class="hero-bio" id="hero-bio"></p>
   <div class="hero-actions">
-    <a class="btn btn-primary" href="#contact">get in touch</a>
-    <a class="btn btn-secondary" href="#projects">view projects</a>
+    <a class="btn btn-primary" href="#contact">Get in Touch</a>
+    <a class="btn btn-secondary" href="#projects">View Projects</a>
   </div>
 </section>
 
 <section id="about">
-  <div class="label">about</div>
+  <div class="label">About</div>
   <div class="two-col">
     <div class="about-text" id="about-text"></div>
     <div class="stat-table" id="stat-table"></div>
@@ -351,27 +351,27 @@ const EDUCATION = [
 </section>
 
 <section id="personal">
-  <div class="label">personal</div>
+  <div class="label">Personal</div>
   <div class="personal-grid" id="personal-grid"></div>
 </section>
 
 <section id="projects">
-  <div class="label">projects</div>
+  <div class="label">Projects</div>
   <div class="projects-grid" id="projects-grid"></div>
 </section>
 
 <section id="experience">
-  <div class="label">experience</div>
+  <div class="label">Experience</div>
   <div id="experience-list"></div>
 </section>
 
 <section id="education">
-  <div class="label">education</div>
+  <div class="label">Education</div>
   <div class="edu-grid" id="edu-grid"></div>
 </section>
 
 <section id="contact">
-  <div class="label">contact</div>
+  <div class="label">Contact</div>
   <div class="two-col">
     <div class="contact-text">
       <p>I'm looking for AI engineering and forward deployed engineering roles in the New York City area, where the work is getting AI to hold up against real systems and real customers. Reach out if that sounds like your team, or just to connect.</p>
@@ -383,7 +383,7 @@ const EDUCATION = [
 
 <footer>
   <span class="foot-copy" id="footer-name"></span>
-  <span class="foot-copy">ai engineering · computer engineer</span>
+  <span class="foot-copy">AI Engineering · Computer Engineer</span>
 </footer>
 
 <script>
@@ -419,8 +419,7 @@ $('hero-name').innerHTML = `${first}<br><strong>${rest.join(' ')}</strong>`;
 $('hero-tagline').textContent = INFO.tagline;
 $('hero-title').textContent = INFO.title;
 $('hero-bio').textContent = INFO.bio;
-const nameParts = INFO.name.toLowerCase().split(' ');
-$('nav-logo').innerHTML = `${nameParts[0]}<span>.</span>${nameParts.slice(1).join('')}`;
+$('nav-logo').textContent = INFO.name;
 $('footer-name').textContent = `© ${new Date().getFullYear()} ${INFO.name}`;
 
 /* ── ABOUT ── */
@@ -444,7 +443,7 @@ PERSONAL.forEach(p => {
 /* ── PROJECTS ── */
 PROJECTS.forEach((p, i) => {
   const card = el('div',{className: p.featured ? 'project-card featured' : 'project-card'});
-  card.appendChild(el('div',{className:'proj-num'}, p.featured ? `0${i+1} · featured` : `0${i+1}`));
+  card.appendChild(el('div',{className:'proj-num'}, p.featured ? `0${i+1} · Featured` : `0${i+1}`));
   const titleRow = el('div',{className:'proj-title-row'});
   titleRow.appendChild(el('span',{className:'proj-title'},p.title));
   if (p.github) {
@@ -487,11 +486,11 @@ EDUCATION.forEach(e => {
 
 /* ── CONTACT ── */
 const links = [
-  { k:'EMAIL',    v: INFO.email,    href: `mailto:${INFO.email}` },
-  { k:'LINKEDIN', v: 'jailen-hobbs', href: INFO.linkedin },
-  { k:'GITHUB',   v: 'github.com/hobbsji', href: INFO.github },
+  { k:'Email',    v: INFO.email,    href: `mailto:${INFO.email}` },
+  { k:'LinkedIn', v: 'jailen-hobbs', href: INFO.linkedin },
+  { k:'GitHub',   v: 'github.com/hobbsji', href: INFO.github },
 ];
-if (INFO.resume) links.push({ k:'RESUME', v:'download PDF', href: INFO.resume });
+if (INFO.resume) links.push({ k:'Resume', v:'Download PDF', href: INFO.resume });
 links.forEach(l => {
   const a = el('a',{className:'c-link', href:l.href, target:'_blank'});
   a.appendChild(el('span',{className:'c-link-k'},l.k));
