@@ -209,8 +209,8 @@ const PROJECTS = [
   {
     featured: true,
     title: "Streaming Responses for an AI Agent",
-    desc:  "Built the streaming experience for an AI assistant. I added live activity labels so users can see what the agent is doing while it works. Long answers with tables showed raw Markdown under true delta streaming until a reply finished, so I moved to line-based rendering: finished lines render as Markdown while the line still being written stays plain text.",
-    tags:  ["AI Agents", "Streaming", "Markdown Rendering", "UX"],
+    desc:  "Built the streaming experience for an AI assistant: live activity labels that show users what the agent is doing while it works, and formatted answers that stay readable as they stream in, including long responses with tables.",
+    tags:  ["AI Agents", "Streaming", "UX"],
     github: "",
   },
   {
@@ -230,8 +230,8 @@ const PROJECTS = [
   {
     featured: false,
     title: "GPIO Coordination Library",
-    desc:  "Wrote a GPIO coordination library for an embedded Linux product on the kernel's GPIO v2 character-device API. Per-pin lock files using flock() keep separate processes from claiming the same line. I evaluated libgpiod as an alternative, including its v1 to v2 API split and what Yocto cross-compilation would require.",
-    tags:  ["C", "Embedded Linux", "GPIO v2", "flock", "Yocto"],
+    desc:  "Wrote a C library for embedded Linux that coordinates access to GPIO lines across processes, so separate services can share hardware pins safely.",
+    tags:  ["C", "Embedded Linux", "GPIO"],
     github: "",
   },
   {
@@ -263,15 +263,15 @@ const EXPERIENCE = [
     date:    "Sep 2026 – Present",
     company: "Crestron Electronics",
     role:    "AI Engineering Co-op",
-    body:    "Work on an AI assistant for a cloud platform. Built the live activity labels and line-based Markdown rendering that stream agent responses to users.",
-    tags:    ["AI Agents", "Streaming", "Markdown Rendering"],
+    body:    "Work on an AI assistant for a cloud platform, focused on how its responses and progress are shown to users as they stream in.",
+    tags:    ["AI Agents", "Streaming", "UX"],
   },
   {
     date:    "Feb – Aug 2026",
     company: "Crestron Electronics",
     role:    "Firmware Engineering Co-op",
-    body:    "Developed firmware for embedded Linux devices, including a GPIO coordination library on the Linux GPIO v2 kernel API with flock()-based per-pin locking for cross-process safety.",
-    tags:    ["C", "Embedded Linux", "GPIO v2", "systemd"],
+    body:    "Developed firmware for embedded Linux devices, including a library that lets multiple processes share hardware I/O safely.",
+    tags:    ["C", "Embedded Linux"],
   },
   {
     date:    "May – Aug 2024",
