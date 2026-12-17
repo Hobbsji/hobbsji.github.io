@@ -3,7 +3,10 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Jailen Hobbs — Hardware & Embedded Engineer</title>
+<title>Jailen Hobbs | AI Engineering</title>
+<meta name="description" content="Jailen Hobbs, AI engineering co-op at Crestron with a background in embedded systems, FPGA, and hardware verification." />
+<meta property="og:title" content="Jailen Hobbs | AI Engineering" />
+<meta property="og:description" content="Computer engineer building AI agent experiences on real systems. Embedded Linux, FPGA, and verification background." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet" />
 <style>
@@ -140,16 +143,16 @@
 <body>
 
 <!-- ============================================================
-  PORTFOLIO DATA — Edit everything in this section to update
+  PORTFOLIO DATA: Edit everything in this section to update
   your site. No need to touch anything below "END OF DATA".
   ============================================================ -->
 <script>
 /* ── PERSONAL INFO ─────────────────────────────────────── */
 const INFO = {
   name:       "Jailen Hobbs",
-  title:      "BS Computer Engineering, Rose-Hulman · MS Computer Engineering, NC State",
-  tagline:    "Digital Systems Engineer",
-  bio:        "I design and verify hardware systems across the stack — from embedded firmware on ARM microcontrollers to RTL design and UVM verification of digital logic. I've shipped real work at Nvidia, AWS, and Frugal Computing, and I care about building things that are correct, efficient, and reliable.",
+  title:      "M.S. Computer Engineering, NC State · B.S. Computer Engineering, Rose-Hulman",
+  tagline:    "AI Engineering · Hardware-Software Systems",
+  bio:        "I build AI products that have to work with real systems. Right now I'm an AI engineering co-op at Crestron, where I built how an AI assistant streams its responses to users. Before that I wrote embedded Linux firmware at Crestron and did hardware, verification, and cloud work at Nvidia, AWS, and Frugal Computing.",
   location:   "Jersey City, NJ",
   email:      "jailenhobbs@gmail.com",
   linkedin:   "https://www.linkedin.com/in/jailen-hobbs/",
@@ -159,37 +162,37 @@ const INFO = {
 
 /* ── ABOUT STATS ───────────────────────────────────────── */
 const STATS = [
+  { k: "ROLE",      v: "AI Eng. Co-op, Crestron" },
   { k: "DEGREE",    v: "BS + MS CompE" },
-  { k: "GPA",       v: "3.7 / 4.0 (MS)" },
-  { k: "LANGUAGES", v: "C/C++, SV, Verilog, Python" },
-  { k: "PROTOCOLS", v: "SPI, I2C, UART, Wishbone" },
-  { k: "TOOLS",     v: "Vivado, QuestaSim, Synopsys" },
+  { k: "LANGUAGES", v: "Python, C/C++, SystemVerilog" },
+  { k: "CLOUD",     v: "AWS ECS, Docker, CloudWatch" },
+  { k: "SYSTEMS",   v: "Embedded Linux, FPGA, UVM" },
   { k: "LOCATION",  v: "Jersey City, NJ" },
 ];
 
 /* ── ABOUT TEXT ────────────────────────────────────────── */
 const ABOUT = [
-  "I'm a computer engineer with experience spanning embedded systems, hardware design, and digital verification. My background lets me work across layers — writing bare-metal C firmware, designing RTL in SystemVerilog, and building UVM testbenches to verify it all holds up.",
-  "I completed my M.S. at NC State with a 3.7 GPA, and my undergraduate at Rose-Hulman — one of the top-ranked undergraduate engineering schools in the country. I've interned at Nvidia, Amazon Web Services, and Frugal Computing, working on everything from GPU DRAM optimization to ML hardware accelerators.",
+  "I'm a computer engineer working on AI at Crestron as an AI engineering co-op. My focus is the part of an AI agent that users actually see: how answers stream in, how long responses and tables render, and what the agent shows while it's working.",
+  "My background is hardware and embedded systems. I hold an M.S. from NC State and a B.S. from Rose-Hulman, and I've interned at Nvidia, Amazon Web Services, and Frugal Computing. That range is why I'm drawn to AI and forward deployed engineering: the hard problems sit where a model meets a real system, and I've worked on both sides of that line.",
 ];
 
 /* ── PERSONAL / INTERESTS ──────────────────────────────── */
 // icon: short label shown above the card title (keep it brief)
 const PERSONAL = [
   {
-    icon: "// competitive",
-    title: "Always Building",
-    body: "I approach engineering like a sport — I like pushing limits, iterating fast, and winning the hard problems. Whether it's a design challenge or a side project, I'm in it to get it right.",
+    icon: "// athlete",
+    title: "Two-Time Team Captain",
+    body: "I competed in track and football at Rose-Hulman, where I was a team captain, and captained the D1 track team at NC State. Leading a team while carrying an engineering course load taught me how to plan and how to keep a group moving.",
   },
   {
-    icon: "// outside the lab",
-    title: "Hobbies & Interests",
-    body: "When I'm not at a keyboard I'm usually into [add your hobbies here — sports, music, gaming, travel, etc.]. These keep me sharp and give me perspective I bring back to my work.",
+    icon: "// outside work",
+    title: "Gaming & Tinkering",
+    body: "Off the clock I'm usually playing World of Warcraft, Warframe, or a shooter, or working on an electronics build. Most of my side projects start as a question about a game or a gadget.",
   },
   {
-    icon: "// open source",
-    title: "Community & Learning",
-    body: "I enjoy contributing to open hardware projects and staying sharp on emerging chip architectures. I believe good engineers never stop being students.",
+    icon: "// how I work",
+    title: "Design Before Code",
+    body: "I sketch the design before I write the code, and I'd rather ship something small that I can defend than something big I can't. Hands-on and iterative is how I learn fastest.",
   },
 ];
 
@@ -201,16 +204,9 @@ const PERSONAL = [
 const PROJECTS = [
   {
     featured: true,
-    title: "Neuron Processor Accelerator",
-    desc:  "Designed a dual-FPGA hardware accelerator for Hodgkin-Huxley neural simulations. Integrated a Wishbone DMA controller for high-throughput off-chip data transfers and improved computational performance by offloading CPU tasks to parallel FPGA logic, then verified end-to-end system data integrity.",
-    tags:  ["Verilog", "FPGA", "DMA", "Wishbone", "Parallel Logic"],
-    github: "", // e.g. "https://github.com/hobbsji/neuron-accel"
-  },
-  {
-    featured: false,
-    title: "RISC-V Five-Stage Pipeline CPU",
-    desc:  "Implemented a full RV32I five-stage pipeline in SystemVerilog with value forwarding, stall control, RAW/WAR hazard detection, branch flush logic, and exception handling to ensure deterministic execution.",
-    tags:  ["SystemVerilog", "RTL Design", "RISC-V", "Pipelines"],
+    title: "Streaming Responses for an AI Agent",
+    desc:  "Built the streaming experience for an AI assistant. I added live activity labels so users can see what the agent is doing while it works. Long answers with tables showed raw Markdown under true delta streaming until a reply finished, so I moved to line-based rendering: finished lines render as Markdown while the line still being written stays plain text.",
+    tags:  ["AI Agents", "Streaming", "Markdown Rendering", "UX"],
     github: "",
   },
   {
@@ -222,29 +218,57 @@ const PROJECTS = [
   },
   {
     featured: false,
+    title: "Neuron Processor Accelerator",
+    desc:  "Designed a dual-FPGA hardware accelerator for Hodgkin-Huxley neural simulations. Integrated a Wishbone DMA controller for high-throughput off-chip data transfers, offloaded CPU work to parallel FPGA logic, and verified end-to-end data integrity.",
+    tags:  ["Verilog", "FPGA", "DMA", "Wishbone", "Parallel Logic"],
+    github: "",
+  },
+  {
+    featured: false,
+    title: "GPIO Coordination Library",
+    desc:  "Wrote a GPIO coordination library for an embedded Linux product on the kernel's GPIO v2 character-device API. Per-pin lock files using flock() keep separate processes from claiming the same line. I evaluated libgpiod as an alternative, including its v1 to v2 API split and what Yocto cross-compilation would require.",
+    tags:  ["C", "Embedded Linux", "GPIO v2", "flock", "Yocto"],
+    github: "",
+  },
+  {
+    featured: false,
+    title: "Zybo Z7 Space Shooter",
+    desc:  "Built a space shooter on a Zybo Z7 with collision detection offloaded to an FPGA accelerator in programmable logic and an ESP32 acting as a wireless controller bridge. Wrote a benchmarking framework to compare several accelerator designs head to head.",
+    tags:  ["Zynq", "Vivado", "FPGA", "ESP32", "Benchmarking"],
+    github: "",
+  },
+  {
+    featured: false,
+    title: "RISC-V Five-Stage Pipeline CPU",
+    desc:  "Implemented a full RV32I five-stage pipeline in SystemVerilog with value forwarding, stall control, RAW/WAR hazard detection, branch flush logic, and exception handling to ensure deterministic execution.",
+    tags:  ["SystemVerilog", "RTL Design", "RISC-V", "Pipelines"],
+    github: "",
+  },
+  {
+    featured: false,
     title: "LC-3 Decode Block Verification",
-    desc:  "Architected a full UVM testbench with active/passive agents, drivers, monitors, and constrained-random sequences to verify LC-3 decode logic. Achieved 100% functional coverage across 50+ randomized simulations in QuestaSim.",
+    desc:  "Architected a full UVM testbench with active and passive agents, drivers, monitors, and constrained-random sequences to verify LC-3 decode logic. Achieved 100% functional coverage across 50+ randomized simulations in QuestaSim.",
     tags:  ["UVM", "SystemVerilog", "QuestaSim", "Functional Coverage"],
-    github: "",
-  },
-  {
-    featured: false,
-    title: "Sensory Turret",
-    desc:  "Built an ESP32-based real-time motion detection system using priority interrupts to minimize joystick-to-turret control latency. Programmed sensor handling in Arduino IDE with focus on responsiveness and reliability.",
-    tags:  ["C++", "ESP32", "Interrupt Handling", "Real-Time"],
-    github: "",
-  },
-  {
-    featured: false,
-    title: "Shields Up! Embedded RTOS",
-    desc:  "Designed a real-time LED strobe system with buck converter, touchscreen, and LCD interface. Implemented synchronization using mutexes and RTXv5 RTOS, with watchdog timers and fault detection for system reliability.",
-    tags:  ["C", "RTXv5 RTOS", "ARM", "Watchdog", "Buck Converter"],
     github: "",
   },
 ];
 
 /* ── WORK EXPERIENCE ───────────────────────────────────── */
 const EXPERIENCE = [
+  {
+    date:    "Sep 2026 – Present",
+    company: "Crestron Electronics",
+    role:    "AI Engineering Co-op",
+    body:    "Work on an AI assistant for a cloud platform. Built the live activity labels and line-based Markdown rendering that stream agent responses to users.",
+    tags:    ["AI Agents", "Streaming", "Markdown Rendering"],
+  },
+  {
+    date:    "Feb – Aug 2026",
+    company: "Crestron Electronics",
+    role:    "Firmware Engineering Co-op",
+    body:    "Developed firmware for embedded Linux devices, including a GPIO coordination library on the Linux GPIO v2 kernel API with flock()-based per-pin locking for cross-process safety.",
+    tags:    ["C", "Embedded Linux", "GPIO v2", "systemd"],
+  },
   {
     date:    "May – Aug 2024",
     company: "Frugal Computing",
@@ -271,23 +295,23 @@ const EXPERIENCE = [
 /* ── EDUCATION ─────────────────────────────────────────── */
 const EDUCATION = [
   {
-    degree:  "M.S. — Computer Engineering",
+    degree:  "M.S. Computer Engineering",
     school:  "NC State University",
     meta:    "Raleigh, NC · Dec 2025",
-    detail:  "GPA: 3.7 / 4.0",
+    detail:  "GPA: 3.7 / 4.0 · D1 track team captain",
     tags:    ["Advanced UVM", "ASIC Verification", "ASIC Design", "Parallel Computing"],
   },
   {
-    degree:  "B.S. — Computer Engineering",
+    degree:  "B.S. Computer Engineering",
     school:  "Rose-Hulman Institute of Technology",
     meta:    "Terre Haute, IN · May 2024",
-    detail:  "Top-ranked undergraduate engineering program",
+    detail:  "GPA: 3.4 / 4.0 · Two-sport athlete (track, football) and team captain",
     tags:    ["Embedded Systems", "Microprocessor Arch.", "Neural Networks"],
   },
 ];
 </script>
 <!-- ============================================================
-  END OF DATA — HTML & rendering below. Only edit if you want
+  END OF DATA: HTML & rendering below. Only edit if you want
   to change layout or styling.
   ============================================================ -->
 
@@ -346,7 +370,7 @@ const EDUCATION = [
   <div class="label">contact</div>
   <div class="two-col">
     <div class="contact-text">
-      <p>I'm actively looking for full-time roles in embedded systems, hardware design, RTL/ASIC design, or digital verification. Feel free to reach out — I'm happy to chat about opportunities or just connect.</p>
+      <p>I'm looking for AI engineering and forward deployed engineering roles in the New York City area, where the work is getting AI to hold up against real systems and real customers. Reach out if that sounds like your team, or just to connect.</p>
       <p>I'll typically reply within a day or two.</p>
     </div>
     <div class="contact-links" id="contact-links"></div>
@@ -355,7 +379,7 @@ const EDUCATION = [
 
 <footer>
   <span class="foot-copy" id="footer-name"></span>
-  <span class="foot-copy">hardware &amp; embedded engineer</span>
+  <span class="foot-copy">ai engineering · computer engineer</span>
 </footer>
 
 <script>
@@ -416,7 +440,7 @@ PERSONAL.forEach(p => {
 /* ── PROJECTS ── */
 PROJECTS.forEach((p, i) => {
   const card = el('div',{className: p.featured ? 'project-card featured' : 'project-card'});
-  card.appendChild(el('div',{className:'proj-num'}, p.featured ? `0${i+1} — featured` : `0${i+1}`));
+  card.appendChild(el('div',{className:'proj-num'}, p.featured ? `0${i+1} · featured` : `0${i+1}`));
   const titleRow = el('div',{className:'proj-title-row'});
   titleRow.appendChild(el('span',{className:'proj-title'},p.title));
   if (p.github) {
